@@ -47,6 +47,7 @@ main{max-width:1080px;margin:0 auto;padding:0 16px 40px}
   text-shadow:0 3px 0 #fff,0 7px 0 rgba(23,58,77,.12)}
 .hero h1 span{color:var(--coral)}
 .hero-sub{position:relative;max-width:620px;margin:0 auto;font-size:clamp(17px,4.4vw,22px);font-weight:700;color:var(--ink-soft)}
+.hero-art{position:relative;display:block;width:min(920px,100%);height:auto;margin:22px auto 4px;border-radius:24px;border:5px solid #fff;box-shadow:var(--shadow)}
 .hero-friends{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:clamp(2px,2vw,16px);margin-top:22px;flex-wrap:wrap}
 .hero-friend{text-align:center;animation:bob 2.6s ease-in-out infinite}
 .hero-friend:nth-child(2n){animation-delay:.45s}.hero-friend:nth-child(3n){animation-delay:.9s}
