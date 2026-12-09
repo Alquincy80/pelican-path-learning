@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pelican Path Learning — Kids Learning Games Ages 4–8</title>
+<meta name="description" content="Pelican Path Learning: original bayou learning games for ages 4–8. Phonics, counting, colors, shapes, math, spelling, patterns, music and more.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦩</text></svg>">
+</head>
+<body>
+<header class="topbar">
+  <button class="brand" id="brandHome" aria-label="Pelican Path Learning home">
+    <span class="brand-mark" aria-hidden="true">🦩</span>
+    <span class="brand-text">Pelican Path<small>LEARNING</small></span>
+  </button>
+  <div class="top-actions">
+    <div class="star-bank" title="Stars you have earned" aria-label="Stars earned">
+      <span aria-hidden="true">⭐</span><span id="totalStars">0</span>
+    </div>
+    <button class="icon-btn" id="soundToggle" aria-pressed="true" aria-label="Toggle sound">🔊</button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HOME VIEW ============ -->
+  <section id="homeView">
+    <div class="hero">
+      <div class="hero-sun" aria-hidden="true"></div>
+      <div class="hero-cloud cloud-a" aria-hidden="true"></div>
+      <div class="hero-cloud cloud-b" aria-hidden="true"></div>
+      <p class="hero-kicker">🌿 A Louisiana bayou learning adventure 🌿</p>
+      <h1>Learn. Play.<br><span>Follow the Path!</span></h1>
+      <p class="hero-sub">Letters, numbers, colors, music and more — guided by Pelican and five animal friends, for ages 4–8.</p>
+      <div class="hero-friends" id="heroFriends" aria-label="Meet the friends"></div>
+      <div class="hero-water" aria-hidden="true">
+        <span>🪷</span><span>🌾</span><span>🪷</span><span>🐸</span><span>🌾</span><span>🪷</span>
+      </div>
+    </div>
+
+    <section class="block" aria-labelledby="friendsTitle">
+      <h2 id="friendsTitle">👋 Meet Your Friends</h2>
+      <p class="block-sub">Every friend teaches something special. Tap a friend to see their subjects.</p>
+      <div class="friends-grid" id="friendsGrid"></div>
+    </section>
+
+    <section class="block" aria-labelledby="pathTitle">
+      <h2 id="pathTitle">🛶 Choose Your Path</h2>
+      <p class="block-sub">Pick an age path — games get a little trickier as you grow.</p>
+      <div class="path-grid" id="pathGrid" role="group" aria-label="Age path"></div>
+    </section>
+
+    <section class="block" aria-labelledby="catsTitle">
+      <h2 id="catsTitle">🎒 Pick a Subject</h2>
+      <p class="block-sub"><span class="pill pill-play">▶ Play now</span> games are ready to play. <span class="pill pill-print">🖨️ Print &amp; play</span> subjects show a printable activity from the Pelican Path learning book.</p>
+      <div class="cats-grid" id="catsGrid"></div>
+    </section>
+
+    <section class="block parent" aria-labelledby="parentTitle">
+      <h2 id="parentTitle">💛 For Grown-Ups</h2>
+      <p class="block-sub">Pelican Path Learning is made to be owned three ways: the digital game, printable learning books and flashcards, and in-person sessions for kids, daycares and churches.</p>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <h3>🌱 Free Starter</h3>
+          <p class="price">$0</p>
+          <ul>
+            <li>First games in every subject</li>
+            <li>All 6 animal friends</li>
+            <li>Printable sample activities</li>
+          </ul>
+        </article>
+        <article class="price-card featured">
+          <p class="price-badge">Most popular</p>
+          <h3>🦩 Parent Pass</h3>
+          <p class="price">$7.99<span>/month</span></p>
+          <ul>
+            <li>Every subject, every level</li>
+            <li>Up to 3 kid profiles</li>
+            <li>New activities each month</li>
+          </ul>
+        </article>
+        <article class="price-card">
+          <h3>🏆 Family Year</h3>
+          <p class="price">$49.99<span>/year</span></p>
+          <ul>
+            <li>Everything in Parent Pass</li>
+            <li>Best value — about $4.16/month</li>
+            <li>Printable mega-bundle included</li>
+          </ul>
+        </article>
+      </div>
+      <p class="parent-note">Prices shown for display only — no checkout here yet.</p>
+    </section>
+  </section>
+
+  <!-- ============ GAME VIEW ============ -->
+  <section id="gameView" hidden>
+    <button class="back-btn" data-back>⬅️ Back to subjects</button>
+    <div class="game-card">
+      <div class="game-head">
+        <div class="game-title-wrap">
+          <span class="game-emoji" id="gameEmoji" aria-hidden="true">🎮</span>
+          <div>
+            <h2 id="gameTitle">Game</h2>
+            <p id="gameHost" class="game-host"></p>
+          </div>
+        </div>
+        <div class="game-score" aria-label="Score">
+          <span>⭐ <strong id="gameStars">0</strong></span>
+          <span class="game-round" id="gameRound">Round 1 of 5</span>
+        </div>
+      </div>
+      <div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+      <p class="prompt" id="prompt" aria-live="polite"></p>
+      <div class="stage" id="stage"></div>
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+      <div class="game-actions">
+        <button class="big-btn secondary" id="replayBtn" hidden>🔁 Hear / see it again</button>
+        <button class="big-btn" id="nextBtn" hidden>Next ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACTIVITY (COMING SOON / PRINTABLE) VIEW ============ -->
+  <section id="activityView" hidden>
+    <button class="back-btn" data-back>⬅️ Back to subjects</button>
+    <article class="activity-card" id="activityCard"></article>
+  </section>
+</main>
+
+<footer>
+  <p>🦩 🦦 🐼 🦡 🐾 🐢</p>
+  <p>© 2026 Pelican Path Learning, created by Albert Q. Lightfoot.</p>
+  <p class="footer-sub">Original characters and games. Made with love in Louisiana.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
