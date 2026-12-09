@@ -1,20 +1,20 @@
 "use strict";
 /* Pelican Path Learning v1 — original kids learning games, ages 4-8.
-   Plain HTML/CSS/JS. No external images: emoji + CSS + inline SVG only. */
+   Character portraits are cropped from the hero artwork in friends/. */
 
 /* ---------------- Data ---------------- */
 const FRIENDS = [
-  { id:"pelican", name:"Pelican Guide", short:"Pelican", emoji:"🦩", role:"Your guide down the path", color:"#ffe3ec",
+  { id:"pelican", name:"Pelican Guide", short:"Pelican", img:"friends/pelican.jpg", role:"Your guide down the path", color:"#ffe3ec",
     subjects:["Reading","History/Social","Coding Basics"] },
-  { id:"pip", name:"Pip the Red Panda", short:"Pip", emoji:"🐼", role:"Curious explorer", color:"#ffe8d6",
+  { id:"pip", name:"Pip the Red Panda", short:"Pip", img:"friends/pip.jpg", role:"Curious explorer", color:"#ffe8d6",
     subjects:["Phonics","Colors","Art"] },
-  { id:"mina", name:"Mina the Meerkat", short:"Mina", emoji:"🐾", role:"Pattern spotter", color:"#fff3c4",
+  { id:"mina", name:"Mina the Meerkat", short:"Mina", img:"friends/mina.jpg", role:"Pattern spotter", color:"#fff3c4",
     subjects:["Spelling","English/Words","Shapes"] },
-  { id:"barnaby", name:"Barnaby the Badger", short:"Barnaby", emoji:"🦡", role:"Collector & counter", color:"#e2f3d9",
+  { id:"barnaby", name:"Barnaby the Badger", short:"Barnaby", img:"friends/barnaby.jpg", role:"Collector & counter", color:"#e2f3d9",
     subjects:["Counting","Science","Animals/Nature"] },
-  { id:"tilly", name:"Tilly the Tortoise", short:"Tilly", emoji:"🐢", role:"Calm & steady thinker", color:"#d9f2e6",
+  { id:"tilly", name:"Tilly the Tortoise", short:"Tilly", img:"friends/tilly.jpg", role:"Calm & steady thinker", color:"#d9f2e6",
     subjects:["Math","Feelings/Social Skills"] },
-  { id:"ollie", name:"Ollie the Otter", short:"Ollie", emoji:"🦦", role:"Music maker", color:"#d9ecff",
+  { id:"ollie", name:"Ollie the Otter", short:"Ollie", img:"friends/ollie.jpg", role:"Music maker", color:"#d9ecff",
     subjects:["Music"] },
 ];
 const friendById = id => FRIENDS.find(f => f.id === id);
@@ -36,7 +36,7 @@ const CATEGORIES = [
     desc:"Short bayou story postcards Pelican delivers, read together one page at a time.",
     printTitle:"🖨️ Printable: Marsh Postcard Story",
     printText:"Read the 4-sentence postcard about Pelican's morning flight. Circle every word that starts with the letter P, then draw what Pelican saw from the sky in the big box.",
-    printArt:"🦩 ✉️ 🌅 🐸" },
+    printArt:"✉️ 🌅 🐸" },
   { name:"Spelling", emoji:"🐝", host:"mina", color:"#fff3c4", game:"spelling",
     desc:"Build little words letter by letter with Mina on the lookout." },
   { name:"English/Words", emoji:"💬", host:"mina", color:"#fff3c4", game:null,
@@ -61,7 +61,7 @@ const CATEGORIES = [
     desc:"Arrow steps and repeat loops that guide Pelican around the storm clouds.",
     printTitle:"🖨️ Printable: Flight-Path Arrows",
     printText:"Pelican starts at the nest. Follow the arrows — right, right, down, right, up — and draw Pelican's path on the grid. Did Pelican reach the fish? Color the fish gold.",
-    printArt:"🦩 ➡️ ➡️ ⬇️ 🐟" },
+    printArt:"➡️ ➡️ ⬇️ 🐟" },
   { name:"History/Social", emoji:"🏘️", host:"pelican", color:"#ffe3ec", game:null,
     desc:"Community helpers, then-and-now, and delivering mail around town with Pelican.",
     printTitle:"🖨️ Printable: Community Helper Express",
@@ -90,7 +90,7 @@ const CATEGORIES = [
     desc:"Big, bold pictures of all six friends, ready for crayons.",
     printTitle:"🖨️ Printable: Friends on the Dock",
     printText:"Color Pelican, Ollie, Pip, Barnaby, Mina and Tilly sitting on the dock at sunset. Color the water blue, the sky orange, and give every friend a different hat color.",
-    printArt:"🦩 🦦 🐼 🦡 🐾 🐢" },
+    printArt:"🌅 🪷 🌾" },
   { name:"Mazes & Puzzles", emoji:"🧩", host:"mina", color:"#fff3c4", game:"patterns",
     desc:"What comes next? Finish Mina's pattern path across the stepping stones." },
   { name:"Cut & Paste", emoji:"✂️", host:"barnaby", color:"#e2f3d9", game:null,
@@ -167,7 +167,7 @@ function sample(arr, n, exclude){
   return shuffle(arr.filter(x => x !== exclude)).slice(0, n);
 }
 const PRAISE = ["Great job! 🌟","You did it! 🎉","Way to go, explorer! 🛶","Super smart! 🧠✨","Hooray! 🎈","That's right! ⭐"];
-const ENCOURAGE = ["Good try! Try again 💪","Almost! One more tap 🌿","You can do it! 🐢","Keep going, friend! 💛"];
+const ENCOURAGE = ["Good try! Try again 💪","Almost! One more tap 🌿","You can do it! 💛","Keep going, friend! 💛"];
 
 function showView(name){
   $("homeView").hidden = name !== "home";
@@ -195,12 +195,12 @@ function confetti(){
 /* ---------------- Home rendering ---------------- */
 function renderHome(){
   $("heroFriends").innerHTML = FRIENDS.map(f =>
-    `<div class="hero-friend"><span class="face" style="border-color:${f.color}">${f.emoji}</span><small>${f.short}</small></div>`
+    `<div class="hero-friend"><img class="face" src="${f.img}" alt="${f.name}" style="border-color:${f.color}"><small>${f.short}</small></div>`
   ).join("");
 
   $("friendsGrid").innerHTML = FRIENDS.map(f => `
     <button class="friend-card" data-friend="${f.id}" style="background:${f.color}" aria-label="${f.name} teaches ${f.subjects.join(", ")}">
-      <span class="face">${f.emoji}</span>
+      <img class="face" src="${f.img}" alt="${f.name}">
       <h3>${f.name}</h3>
       <p class="role">${f.role}</p>
       <span class="subjects">${f.subjects.map(s=>`<span>${s}</span>`).join("")}</span>
@@ -223,7 +223,7 @@ function renderHome(){
       ${stars ? `<span class="cat-stars">⭐ ${stars}</span>` : ""}
       <span class="cat-emoji">${c.emoji}</span>
       <h3>${c.name}</h3>
-      <span class="cat-host">${friendById(c.host).emoji} with ${friendById(c.host).short}</span>
+      <span class="cat-host"><img class="host-thumb" src="${friendById(c.host).img}" alt=""> with ${friendById(c.host).short}</span>
       <span class="cat-tag"><span class="pill ${c.game?"pill-play":"pill-print"}">${c.game?"▶ Play now":"🖨️ Print & play"}</span></span>
     </button>`;
   }).join("");
@@ -262,7 +262,7 @@ function showActivity(cat){
     <span class="coming-soon">🖨️ From the Pelican Path learning book — game coming soon!</span>
     <div class="act-emoji">${cat.emoji}</div>
     <h2>${cat.name}</h2>
-    <p class="act-host">${host.emoji} with ${host.name}</p>
+    <p class="act-host"><img class="host-thumb" src="${host.img}" alt=""> with ${host.name}</p>
     <p class="act-desc">${cat.desc}</p>
     <div class="print-sheet">
       <h3>${cat.printTitle}</h3>
@@ -279,7 +279,7 @@ function startGame(cat){
   current = { cat, round:1, stars:0, locked:false, replay:null, cleanup:null };
   $("gameEmoji").textContent = cat.emoji;
   $("gameTitle").textContent = cat.name;
-  $("gameHost").textContent = `${friendById(cat.host).emoji} with ${friendById(cat.host).name} · ${PATHS.find(p=>p.id===agePath).name}`;
+  $("gameHost").innerHTML = `<img class="host-thumb" src="${friendById(cat.host).img}" alt=""> with ${friendById(cat.host).name} · ${PATHS.find(p=>p.id===agePath).name}`;
   showView("game");
   nextQuestion();
 }
@@ -345,7 +345,7 @@ function finishGame(){
   $("replayBtn").hidden = true;
   $("nextBtn").hidden = true;
   $("stage").innerHTML = `
-    <div class="word-picture">${friendById(cat.host).emoji}🏆</div>
+    <div class="word-picture"><img class="finish-friend" src="${friendById(cat.host).img}" alt="${friendById(cat.host).name}">🏆</div>
     <p class="prompt" style="margin:0">${"⭐".repeat(Math.max(earned,1))}</p>
     <div class="game-actions">
       <button class="big-btn" id="againBtn">🔁 Play again</button>
@@ -387,7 +387,7 @@ const level = () => agePath === "creek" ? 0 : agePath === "riverbend" ? 1 : 2;
 /* ---------------- The mini-games ---------------- */
 const LETTER_WORDS = {A:"🍎 Apple",B:"🐝 Bee",C:"🐱 Cat",D:"🐶 Dog",E:"🥚 Egg",F:"🐸 Frog",G:"🍇 Grapes",
   H:"🎩 Hat",I:"🍦 Ice cream",J:"🧃 Juice",K:"🪁 Kite",L:"🦁 Lion",M:"🌙 Moon",N:"👃 Nose",O:"🍊 Orange",
-  P:"🦩 Pelican",Q:"👑 Queen",R:"🌈 Rainbow",S:"☀️ Sun",T:"🐢 Turtle",U:"☂️ Umbrella",V:"🎻 Violin",
+  P:"Pelican",Q:"👑 Queen",R:"🌈 Rainbow",S:"☀️ Sun",T:"🌳 Tree",U:"☂️ Umbrella",V:"🎻 Violin",
   W:"🐳 Whale",X:"🎄 Xmas tree",Y:"🪀 Yo-yo",Z:"🦓 Zebra"};
 
 const GAMES = {
@@ -471,7 +471,7 @@ const GAMES = {
     let a = 1 + rand(max), b = 1 + rand(max), answer, sign;
     if(subtract){ if(b > a) [a,b] = [b,a]; answer = a - b; sign = "−"; }
     else { answer = a + b; sign = "+"; }
-    setPrompt(`What is ${a} ${sign} ${b}? 🐢`);
+    setPrompt(`What is ${a} ${sign} ${b}?`);
     const line = document.createElement("div");
     line.innerHTML = `<div class="math-line">${a} ${sign} ${b} = ?</div>` +
       (lv === 0 ? `<div class="math-dots">${"🫧".repeat(a)} &nbsp;${sign}&nbsp; ${"🫧".repeat(b)}</div>` : "");
@@ -531,7 +531,7 @@ const GAMES = {
 
   /* 7. Patterns — what comes next? (Mazes & Puzzles) */
   patterns(){
-    const SETS = [["🍎","🍌"],["⭐","🌙"],["🐸","🪷"],["🔴","🔵"],["🍓","🍇"],["🐢","🦩"]];
+    const SETS = [["🍎","🍌"],["⭐","🌙"],["🐸","🪷"],["🔴","🔵"],["🍓","🍇"],["🐸","🪷"]];
     const [x, y] = pick(SETS);
     const kind = level() === 0 ? "AB" : pick(["AB","AAB","ABC"]);
     let seq, answer;
@@ -607,7 +607,7 @@ const GAMES = {
       timers.push(setTimeout(()=>{
         listening = false;
         padEls.forEach(b => b.disabled = false);
-        setPrompt("Now tap it back! 🦦", false);
+        setPrompt("Now tap it back! 🎵", false);
         speak("Now tap it back!");
       }, 550 + sequence.length*620 + 250));
     }
@@ -618,13 +618,14 @@ const GAMES = {
 
   /* 9. Animals — tap the named animal */
   animals(){
-    const ANIMALS = [["🦩","pelican"],["🐊","alligator"],["🐸","frog"],["🦉","owl"],["🐢","turtle"],
-      ["🦦","otter"],["🦡","badger"],["🐼","red panda"],["🦊","fox"],["🐰","rabbit"],["🦝","raccoon"],["🐿️","squirrel"]];
+    const portrait = id => `<img class="choice-friend" src="friends/${id}.jpg" alt="">`;
+    const ANIMALS = [[portrait("pelican"),"pelican"],["🐊","alligator"],["🐸","frog"],["🦉","owl"],[portrait("tilly"),"tortoise"],
+      [portrait("ollie"),"otter"],[portrait("barnaby"),"badger"],[portrait("pip"),"red panda"],[portrait("mina"),"meerkat"],["🦊","fox"],["🐰","rabbit"],["🦝","raccoon"],["🐿️","squirrel"]];
     const target = pick(ANIMALS);
     setPrompt(`Tap the ${target[1]}! 🌿`);
     renderChoices([
-      { label:target[0], correct:true, aria:target[1] },
-      ...sample(ANIMALS, level()===0 ? 2 : 3, target).map(([e,n]) => ({ label:e, correct:false, aria:n }))
+      { html:target[0], label:target[1], correct:true, aria:target[1] },
+      ...sample(ANIMALS, level()===0 ? 2 : 3, target).map(([e,n]) => ({ html:e, label:n, correct:false, aria:n }))
     ]);
   },
 };
