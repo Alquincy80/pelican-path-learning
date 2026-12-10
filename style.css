@@ -259,3 +259,17 @@ footer p:first-child{font-size:30px;letter-spacing:8px;margin-bottom:8px}
   #printArea{position:absolute;inset:0;display:block!important}
   .printable{border:4px double #000;margin:0;max-width:none}
 }
+
+/* Shop */
+.price-cover{width:100%;border-radius:16px;margin-bottom:12px}
+.buy-btn{display:block;margin-top:16px;background:var(--coral);color:#fff;text-decoration:none;text-align:center;
+  font-weight:900;font-size:17px;padding:14px 16px;border-radius:999px;box-shadow:var(--shadow)}
+.buy-btn:active{transform:scale(.97)}
+.shop-header{margin-top:34px;text-align:center;background:linear-gradient(180deg,#fff3c4,#e6f7ff);border:3px solid #ffe3a3;border-radius:var(--radius);padding:18px 18px 8px;margin-bottom:16px}
+.shop-hero{width:100%;max-height:320px;object-fit:cover;border-radius:18px;box-shadow:var(--shadow)}
+.shop-title{font-size:clamp(22px,5vw,30px);font-weight:900;color:#0d4a63;text-align:center;margin:16px 0 6px}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.shop-card{background:#fff;border:3px solid #ffe3a3;border-radius:var(--radius);padding:14px;text-align:center}
+.shop-card img{width:100%;border-radius:14px}
+.shop-card h3{font-size:17px;font-weight:900;margin:10px 0 2px}
+.shop-price{font-size:26px;font-weight:900;color:var(--water-deep);margin:2px 0}
