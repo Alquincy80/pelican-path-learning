@@ -51,6 +51,13 @@
       <div class="path-grid" id="pathGrid" role="group" aria-label="Age path"></div>
     </section>
 
+
+    <section class="block" aria-labelledby="pebbleTitle">
+      <h2 id="pebbleTitle">🪨 Pebble Path Rewards</h2>
+      <p class="block-sub">Win stars in the games — every star hops you one pebble down the path to stickers, a coloring page, a certificate and the Great Job badge!</p>
+      <button class="pebble-banner" id="pebbleBanner" aria-label="Open Pebble Path rewards"></button>
+    </section>
+
     <section class="block" aria-labelledby="catsTitle">
       <h2 id="catsTitle">🎒 Pick a Subject</h2>
       <p class="block-sub"><span class="pill pill-play">▶ Play now</span> games are ready to play. <span class="pill pill-print">🖨️ Print &amp; play</span> subjects show a printable activity from the Pelican Path learning book.</p>
@@ -126,6 +133,19 @@
   <section id="activityView" hidden>
     <button class="back-btn" data-back>⬅️ Back to subjects</button>
     <article class="activity-card" id="activityCard"></article>
+  </section>
+
+  <!-- ============ PEBBLE PATH REWARDS VIEW ============ -->
+  <section id="pebbleView" hidden>
+    <button class="back-btn" data-back>⬅️ Back to subjects</button>
+    <div class="game-card pebble-card">
+      <h2 class="pebble-h">🪨 Pebble Path</h2>
+      <p class="pebble-progress" id="pebbleProgress" aria-live="polite"></p>
+      <div class="pebble-track" id="pebbleTrack" aria-label="Your pebble path"></div>
+      <h3 class="pebble-h3">🎁 Your Rewards</h3>
+      <div class="reward-grid" id="rewardGrid"></div>
+      <div id="printArea" hidden></div>
+    </div>
   </section>
 </main>
 

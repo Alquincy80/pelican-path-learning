@@ -124,6 +124,7 @@ const store = {
 let agePath = store.get("agePath", "creek");
 let soundOn = store.get("soundOn", true);
 let catStars = store.get("catStars", {});
+let pebbleClaimed = store.get("pebbleClaimed", []);
 let current = null; // active game state
 
 /* ---------------- Sound (WebAudio beeps) ---------------- */
@@ -173,11 +174,11 @@ function showView(name){
   $("homeView").hidden = name !== "home";
   $("gameView").hidden = name !== "game";
   $("activityView").hidden = name !== "activity";
+  $("pebbleView").hidden = name !== "pebble";
   window.scrollTo({top:0, behavior:"smooth"});
 }
-function updateStarBank(){
-  $("totalStars").textContent = Object.values(catStars).reduce((a,b)=>a+(b||0),0);
-}
+function totalStars(){ return Object.values(catStars).reduce((a,b)=>a+(b||0),0); }
+function updateStarBank(){ $("totalStars").textContent = totalStars(); }
 function confetti(){
   const box = document.createElement("div"); box.className = "confetti";
   const bits = ["⭐","🎉","🪷","🎈","✨","🌿"];
@@ -190,6 +191,121 @@ function confetti(){
   }
   document.body.appendChild(box);
   setTimeout(()=>box.remove(), 3400);
+}
+
+
+/* ---------------- Pebble Path rewards ----------------
+   Every star won in any mini-game hops the kid one pebble.
+   Milestones unlock sticker badges, a coloring page, a printable
+   certificate and the Great Job badge. Claims persist via store. */
+const PEBBLE_GOAL = 50;
+const REWARDS = [
+  { at:5,  id:"pip",     kind:"sticker", img:"friends/pip.jpg",     name:"Pip Sticker Badge",      desc:"Pip the Red Panda explorer sticker" },
+  { at:10, id:"mina",    kind:"sticker", img:"friends/mina.jpg",    name:"Mina Sticker Badge",     desc:"Mina the Meerkat pattern sticker" },
+  { at:15, id:"barnaby", kind:"sticker", img:"friends/barnaby.jpg", name:"Barnaby Sticker Badge",  desc:"Barnaby the Badger letters sticker" },
+  { at:20, id:"ollie",   kind:"sticker", img:"friends/ollie.jpg",   name:"Ollie Sticker Badge",    desc:"Ollie the Otter music sticker" },
+  { at:25, id:"tilly",   kind:"sticker", img:"friends/tilly.jpg",   name:"Tilly Sticker Badge",    desc:"Tilly the Tortoise steady sticker" },
+  { at:30, id:"pelican", kind:"sticker", img:"friends/pelican.jpg", name:"Pelican Sticker Badge",  desc:"Pelican Guide sticker — all 6 friends!" },
+  { at:35, id:"coloring",kind:"coloring", emoji:"🖍️", name:"Coloring Page Unlock", desc:"A printable Pelican Path coloring page" },
+  { at:40, id:"certificate", kind:"certificate", emoji:"🏅", name:"Printable Certificate", desc:"Your official Pelican Path certificate" },
+  { at:50, id:"greatjob", kind:"badge", emoji:"🏆", name:"Great Job Badge", desc:"You crossed the whole Pebble Path!" },
+];
+function pebbleStep(){ return Math.min(totalStars(), PEBBLE_GOAL); }
+function nextReward(){ return REWARDS.find(r => totalStars() < r.at) || null; }
+function renderPebbleBanner(){
+  const el = $("pebbleBanner"); if(!el) return;
+  const step = pebbleStep(), next = nextReward();
+  const mini = Array.from({length:10},(_,i)=>{
+    const filled = step >= (i+1)*(PEBBLE_GOAL/10);
+    return `<span class="mini-pebble${filled?" filled":""}">${filled?"⭐":"🪨"}</span>`;
+  }).join("");
+  el.innerHTML = `
+    <span class="pebble-banner-top"><span class="pebble-banner-title">🪨 Hop the Pebble Path!</span>
+    <span class="pebble-banner-stars">⭐ ${totalStars()} stars</span></span>
+    <span class="mini-track" aria-hidden="true">${mini}</span>
+    <span class="pebble-banner-sub">${next
+      ? `You are on pebble ${step} of ${PEBBLE_GOAL}. Win ${next.at-totalStars()} more star${next.at-totalStars()===1?"":"s"} for: ${next.name}! 🎁`
+      : `🏆 You crossed the whole Pebble Path — Great Job! Tap to see your rewards.`}</span>
+    <span class="pebble-banner-cta">Tap to see my rewards ➡️</span>`;
+}
+function openPebblePath(){ sfx.tap(); renderPebblePath(); showView("pebble"); }
+function renderPebblePath(){
+  const stars = totalStars(), step = pebbleStep(), next = nextReward();
+  $("pebbleProgress").textContent = next
+    ? `⭐ ${stars} stars — you are on pebble ${step} of ${PEBBLE_GOAL}. Next reward: ${next.name} at ${next.at} stars (${next.at-stars} to go)!`
+    : `⭐ ${stars} stars — 🏆 you crossed all ${PEBBLE_GOAL} pebbles. Great Job!`;
+  const rewardAt = {}; REWARDS.forEach(r => rewardAt[r.at] = r);
+  let html = `<div class="pebble-start">🏁 Start</div>`;
+  for(let i=1;i<=PEBBLE_GOAL;i++){
+    const r = rewardAt[i];
+    const done = i <= step, here = i === Math.max(step,1) && step>0;
+    const wave = [0,34,52,34,0,-34,-52,-34][(i-1)%8];
+    html += `<div class="pebble-row" style="transform:translateX(${wave}px)">
+      <span class="pebble${done?" done":""}${r?" milestone":""}${here?" here":""}" title="Pebble ${i}${r?": "+r.name:""}">
+        ${here ? "🐸" : r ? (done?"🎁":"🔒") : done ? "⭐" : i}
+      </span>${r?`<span class="pebble-label">${r.at}⭐ ${r.name}</span>`:""}</div>`;
+  }
+  html += `<div class="pebble-start">🏆 Finish — Great Job Badge!</div>`;
+  $("pebbleTrack").innerHTML = html;
+  $("rewardGrid").innerHTML = REWARDS.map(r => {
+    const unlocked = stars >= r.at, claimed = pebbleClaimed.includes(r.id);
+    const art = r.img ? `<img class="reward-img${unlocked?"":" locked"}" src="${r.img}" alt="${r.name}">`
+                      : `<span class="reward-emoji${unlocked?"":" locked"}">${unlocked?r.emoji:"🔒"}</span>`;
+    let btn;
+    if(!unlocked) btn = `<button class="big-btn secondary reward-btn" disabled>🔒 Win ${r.at-stars} more ⭐</button>`;
+    else if(r.kind==="coloring") btn = `<button class="big-btn reward-btn" data-print="coloring">🖨️ Print coloring page</button>`;
+    else if(r.kind==="certificate") btn = `<button class="big-btn reward-btn" data-print="certificate">🖨️ Print my certificate</button>`;
+    else if(claimed) btn = `<button class="big-btn secondary reward-btn" disabled>✅ Claimed!</button>`;
+    else btn = `<button class="big-btn reward-btn" data-claim="${r.id}">🎉 Claim reward!</button>`;
+    return `<article class="reward-card${unlocked?" unlocked":""}">${art}
+      <h4>${r.name}</h4><p>${r.desc}</p><p class="reward-at">⭐ ${r.at} stars</p>${btn}</article>`;
+  }).join("");
+  document.querySelectorAll("[data-claim]").forEach(b => b.addEventListener("click", () => {
+    if(!pebbleClaimed.includes(b.dataset.claim)){
+      pebbleClaimed.push(b.dataset.claim); store.set("pebbleClaimed", pebbleClaimed);
+    }
+    sfx.great(); confetti(); renderPebblePath(); renderPebbleBanner();
+  }));
+  document.querySelectorAll("[data-print]").forEach(b => b.addEventListener("click", () => printReward(b.dataset.print)));
+}
+function printReward(kind){
+  const stars = totalStars();
+  if(!pebbleClaimed.includes(kind)){ pebbleClaimed.push(kind); store.set("pebbleClaimed", pebbleClaimed); }
+  $("printArea").innerHTML = kind === "certificate" ? `
+    <div class="printable certificate">
+      <p class="cert-kicker">🌿 Pelican Path Learning 🌿</p>
+      <h2>🏅 Certificate of Great Learning 🏅</h2>
+      <p>This certificate is proudly presented to</p>
+      <p class="cert-name">___________________________</p>
+      <p>for hopping the Pebble Path and earning <strong>${stars} stars</strong> ⭐<br>
+      in phonics, counting, colors, shapes, math, spelling, patterns, music and animals!</p>
+      <p class="cert-friends">🦩 🐼 🦡 🦦 🐢</p>
+      <p>Created by Albert Q. Lightfoot · © 2026 Pelican Path Learning</p>
+    </div>` : `
+    <div class="printable coloring-page">
+      <h2>🖍️ Pelican Path Coloring Page</h2>
+      <p>Color Pelican and the friends on the Pebble Path!</p>
+      <svg viewBox="0 0 600 420" class="coloring-svg" role="img" aria-label="Coloring outline of a pelican, sun, rainbow and pebble path">
+        <circle cx="520" cy="70" r="42" fill="none" stroke="#000" stroke-width="4"/>
+        <path d="M60 150 A240 240 0 0 1 540 150" fill="none" stroke="#000" stroke-width="4"/>
+        <path d="M100 150 A200 200 0 0 1 500 150" fill="none" stroke="#000" stroke-width="4"/>
+        <ellipse cx="300" cy="250" rx="95" ry="62" fill="none" stroke="#000" stroke-width="5"/>
+        <circle cx="385" cy="195" r="34" fill="none" stroke="#000" stroke-width="5"/>
+        <polygon points="415,195 505,215 412,222" fill="none" stroke="#000" stroke-width="5"/>
+        <circle cx="395" cy="188" r="5" fill="#000"/>
+        <path d="M235 235 Q300 195 360 240 Q300 285 235 235" fill="none" stroke="#000" stroke-width="4"/>
+        <path d="M275 312 L265 355 M325 312 L335 355" stroke="#000" stroke-width="5"/>
+        <ellipse cx="120" cy="380" rx="55" ry="18" fill="none" stroke="#000" stroke-width="4"/>
+        <ellipse cx="250" cy="392" rx="55" ry="18" fill="none" stroke="#000" stroke-width="4"/>
+        <ellipse cx="380" cy="380" rx="55" ry="18" fill="none" stroke="#000" stroke-width="4"/>
+        <ellipse cx="500" cy="392" rx="55" ry="18" fill="none" stroke="#000" stroke-width="4"/>
+        <text x="300" y="40" text-anchor="middle" font-size="30" font-weight="bold">A B C   1 2 3</text>
+      </svg>
+      <p>⭐ I earned this on the Pebble Path! ⭐ · Pelican Path Learning · Created by Albert Q. Lightfoot</p>
+    </div>`;
+  $("printArea").hidden = false;
+  sfx.great();
+  setTimeout(()=>window.print(), 150);
 }
 
 /* ---------------- Home rendering ---------------- */
@@ -237,6 +353,7 @@ function renderHome(){
   document.querySelectorAll("[data-cat]").forEach(btn =>
     btn.addEventListener("click", () => openCategory(CATEGORIES[Number(btn.dataset.cat)])));
 
+  renderPebbleBanner();
   updateStarBank();
 }
 function highlightFriend(id){
@@ -339,7 +456,7 @@ function finishGame(){
   sfx.great(); confetti();
   setPrompt("You finished the path! 🏆", false);
   speak("You finished! Great job!");
-  setFeedback(`You earned ${earned} star${earned===1?"":"s"} in ${cat.name}! ⭐`);
+  setFeedback(`You earned ${earned} star${earned===1?"":"s"} in ${cat.name}! ⭐ You hopped ${earned} pebble${earned===1?"":"s"} on the Pebble Path — now on pebble ${pebbleStep()} of ${PEBBLE_GOAL}! 🪨`);
   $("progressBar").style.width = "100%";
   $("gameRound").textContent = "All done!";
   $("replayBtn").hidden = true;
@@ -350,9 +467,11 @@ function finishGame(){
     <div class="game-actions">
       <button class="big-btn" id="againBtn">🔁 Play again</button>
       <button class="big-btn secondary" id="doneBtn">🎒 More subjects</button>
+      <button class="big-btn" id="pebbleBtn">🪨 See my Pebble Path rewards</button>
     </div>`;
   $("againBtn").addEventListener("click", ()=>startGame(cat));
   $("doneBtn").addEventListener("click", goHome);
+  $("pebbleBtn").addEventListener("click", openPebblePath);
 }
 function goHome(){
   if(current && current.cleanup) current.cleanup();
@@ -632,6 +751,7 @@ const GAMES = {
 
 /* ---------------- Wire up ---------------- */
 $("brandHome").addEventListener("click", goHome);
+$("pebbleBanner").addEventListener("click", openPebblePath);
 document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", goHome));
 $("nextBtn").addEventListener("click", () => {
   sfx.tap();

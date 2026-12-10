@@ -204,3 +204,58 @@ footer p:first-child{font-size:30px;letter-spacing:8px;margin-bottom:8px}
 .footer-friends{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .footer-friend{width:54px;height:54px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:var(--shadow)}
 .choice-friend{width:92px;height:92px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:var(--shadow);display:block}
+
+/* ---------- Pebble Path rewards ---------- */
+.pebble-banner{display:block;width:100%;text-align:left;border:4px solid #fff;border-radius:var(--radius);
+  background:linear-gradient(135deg,#a8e8c9,#7ed6f2);box-shadow:var(--shadow);padding:18px 20px;color:var(--ink)}
+.pebble-banner:active{transform:scale(.98)}
+.pebble-banner-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.pebble-banner-title{font-size:clamp(22px,5vw,30px);font-weight:900;color:#0d4a63}
+.pebble-banner-stars{background:var(--sun);border:3px solid #fff;border-radius:999px;padding:5px 14px;font-weight:900;font-size:17px}
+.mini-track{display:flex;gap:4px;justify-content:space-between;margin:14px 2px 10px}
+.mini-pebble{font-size:clamp(20px,5.5vw,32px);filter:grayscale(1);opacity:.55}
+.mini-pebble.filled{filter:none;opacity:1}
+.pebble-banner-sub{display:block;font-size:17px;font-weight:800;color:var(--ink-soft)}
+.pebble-banner-cta{display:inline-block;margin-top:12px;background:var(--grass);color:#fff;border:3px solid #fff;
+  border-radius:999px;padding:10px 22px;font-weight:900;font-size:17px;box-shadow:0 4px 0 rgba(23,58,77,.2)}
+.pebble-card{text-align:center}
+.pebble-h{font-size:clamp(30px,7vw,44px);font-weight:900;color:#0d4a63}
+.pebble-progress{margin:10px auto 6px;font-size:18px;font-weight:800;color:var(--ink-soft);max-width:640px}
+.pebble-track{margin:18px auto 8px;max-width:520px;padding:18px 8px;border-radius:var(--radius);
+  background:linear-gradient(180deg,#dff6ff,#a8e8c9 60%,#8fe3c0);border:4px solid #fff;overflow:hidden}
+.pebble-start{font-weight:900;font-size:19px;color:#0d4a63;padding:6px}
+.pebble-row{display:flex;align-items:center;justify-content:center;gap:10px;margin:5px 0;transition:transform .3s}
+.pebble{display:inline-flex;align-items:center;justify-content:center;width:52px;height:40px;flex:0 0 auto;
+  background:#cbb9a0;border:3px solid #fff;border-radius:50%;font-weight:900;font-size:16px;color:#6b5844;
+  box-shadow:0 4px 0 rgba(23,58,77,.18)}
+.pebble.done{background:var(--sun);color:#7a5200}
+.pebble.milestone{width:64px;height:50px;background:#e7d7ff;font-size:22px}
+.pebble.milestone.done{background:var(--pink)}
+.pebble.here{outline:4px solid var(--grass-deep);font-size:26px;animation:bob 1.2s ease-in-out infinite}
+.pebble-label{font-weight:900;font-size:14px;color:#0d4a63;background:rgba(255,255,255,.85);
+  border-radius:999px;padding:3px 10px}
+.pebble-h3{font-size:clamp(24px,6vw,34px);font-weight:900;color:#0d4a63;margin:26px 0 14px}
+.reward-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;text-align:center}
+.reward-card{background:#fff;border:4px solid #e8f4ea;border-radius:var(--radius);padding:18px 14px;box-shadow:var(--shadow)}
+.reward-card.unlocked{border-color:var(--sun)}
+.reward-img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:5px solid var(--sun);background:#fff}
+.reward-img.locked{filter:grayscale(1);opacity:.45;border-color:#ccc}
+.reward-emoji{display:block;font-size:72px;line-height:96px}
+.reward-emoji.locked{opacity:.6}
+.reward-card h4{margin:10px 0 4px;font-size:19px;font-weight:900}
+.reward-card p{font-weight:700;color:var(--ink-soft);font-size:15px}
+.reward-at{color:var(--sun-deep)!important;font-weight:900!important;margin:6px 0 12px}
+.reward-btn{min-height:54px;padding:10px 18px;font-size:16px}
+.reward-btn:disabled{opacity:.65;cursor:default}
+.printable{background:#fff;color:#000;border:6px double #2a7f9e;border-radius:18px;padding:34px 26px;margin:26px auto;max-width:720px;text-align:center}
+.certificate h2{font-size:clamp(26px,6vw,40px);margin:12px 0}
+.cert-kicker{font-weight:900;letter-spacing:2px;color:#2a7f9e}
+.cert-name{font-size:28px;margin:22px 0}
+.cert-friends{font-size:40px;margin:16px 0}
+.coloring-svg{width:100%;height:auto;max-width:600px}
+@media print{
+  body *{visibility:hidden}
+  #printArea,#printArea *{visibility:visible}
+  #printArea{position:absolute;inset:0;display:block!important}
+  .printable{border:4px double #000;margin:0;max-width:none}
+}
