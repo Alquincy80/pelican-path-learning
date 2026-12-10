@@ -36,14 +36,14 @@ const CATEGORIES = [
     desc:"Short bayou story postcards Pelican delivers, read together one page at a time.",
     printTitle:"🖨️ Printable: Marsh Postcard Story",
     printText:"Read the 4-sentence postcard about Pelican's morning flight. Circle every word that starts with the letter P, then draw what Pelican saw from the sky in the big box.",
-    printArt:"✉️ 🌅 🐸" },
-  { name:"Spelling", emoji:"🐝", host:"mina", color:"#fff3c4", game:"spelling",
+    printArt:"✉️ 🌅 ⭐" },
+  { name:"Spelling", emoji:"🔡", host:"mina", color:"#fff3c4", game:"spelling",
     desc:"Build little words letter by letter with Mina on the lookout." },
   { name:"English/Words", emoji:"💬", host:"mina", color:"#fff3c4", game:null,
     desc:"Rhyming words, opposites and word families with Mina's fireflies.",
     printTitle:"🖨️ Printable: Rhyme-Time Fireflies",
-    printText:"Draw a line from each firefly word to the word that rhymes with it: cat–hat, frog–log, sun–run, bee–tree. Then say each pair out loud like a song.",
-    printArt:"✨ 🐱 🎩 🐸 🪵" },
+    printText:"Draw a line from each firefly word to the word that rhymes with it: hat–mat, top–hop, sun–run, cake–lake. Then say each pair out loud like a song.",
+    printArt:"✨ 🎩 ☀️ 🪵" },
   { name:"Counting", emoji:"🔢", host:"barnaby", color:"#e2f3d9", game:"counting",
     desc:"Count Barnaby's acorns, shells and pebbles, then tap the right number." },
   { name:"Math", emoji:"➕", host:"tilly", color:"#d9f2e6", game:"math",
@@ -60,27 +60,27 @@ const CATEGORIES = [
   { name:"Coding Basics", emoji:"🧭", host:"pelican", color:"#ffe3ec", game:null,
     desc:"Arrow steps and repeat loops that guide Pelican around the storm clouds.",
     printTitle:"🖨️ Printable: Flight-Path Arrows",
-    printText:"Pelican starts at the nest. Follow the arrows — right, right, down, right, up — and draw Pelican's path on the grid. Did Pelican reach the fish? Color the fish gold.",
-    printArt:"➡️ ➡️ ⬇️ 🐟" },
+    printText:"Pelican starts at the nest. Follow the arrows — right, right, down, right, up — and draw Pelican's path on the grid. Did Pelican reach the star? Color the star gold.",
+    printArt:"➡️ ➡️ ⬇️ ⭐" },
   { name:"History/Social", emoji:"🏘️", host:"pelican", color:"#ffe3ec", game:null,
     desc:"Community helpers, then-and-now, and delivering mail around town with Pelican.",
     printTitle:"🖨️ Printable: Community Helper Express",
-    printText:"Match each helper to their tool with a line: firefighter–hose, baker–oven, vet–stethoscope, teacher–book. Then draw one helper from your own town.",
-    printArt:"🚒 🍞 🐶 📚" },
+    printText:"Match each helper to their tool with a line: firefighter–hose, baker–oven, doctor–stethoscope, teacher–book. Then draw one helper from your own town.",
+    printArt:"🚒 🍞 📚 ⭐" },
   { name:"Music", emoji:"🎵", host:"ollie", color:"#d9ecff", game:"music",
     desc:"Listen to Ollie's riverbank rhythm, then tap it back on the logs." },
   { name:"Art", emoji:"🖌️", host:"pip", color:"#ffe8d6", game:null,
     desc:"Stamps, stencils and step-by-step drawing in Pip's studio.",
     printTitle:"🖨️ Printable: Step-by-Step Sketchpad",
-    printText:"Draw an alligator in 4 steps: 1) long oval body, 2) triangle snout, 3) zigzag teeth, 4) tail and feet. Color it bayou green and add lily pads.",
-    printArt:"🐊 ✏️ 🪷 🎨" },
-  { name:"Animals/Nature", emoji:"🦎", host:"barnaby", color:"#e2f3d9", game:"animals",
-    desc:"Match bayou animals to their names and learn where they live." },
+    printText:"Draw Pelican in 4 steps: 1) oval body, 2) round head, 3) long beak, 4) wing and feet. Color Pelican like the cover and add lily pads.",
+    printArt:"✏️ 🪷 🎨 ⭐" },
+  { name:"Animals/Nature", emoji:"🌿", host:"barnaby", color:"#e2f3d9", game:"animals",
+    desc:"Match Pelican, Pip, Mina, Barnaby, Tilly and Ollie to their names." },
   { name:"Feelings/Social Skills", emoji:"💛", host:"tilly", color:"#d9f2e6", game:null,
     desc:"Naming feelings, calming breaths and kind choices with Tilly.",
     printTitle:"🖨️ Printable: Face-Clue Mirror",
     printText:"Look at each face — happy, sad, proud, shy. Write or say the feeling word under each one, then draw your own proud face in the mirror frame.",
-    printArt:"😊 😢 🦁 🙈 🪞" },
+    printArt:"😊 😢 😊 🪞" },
   { name:"Tracing & Handwriting", emoji:"✏️", host:"mina", color:"#fff3c4", game:null,
     desc:"Trace letters, numbers and your own name with Mina watching every line.",
     printTitle:"🖨️ Printable: Trace the Path",
@@ -242,7 +242,7 @@ function renderPebblePath(){
     const wave = [0,34,52,34,0,-34,-52,-34][(i-1)%8];
     html += `<div class="pebble-row" style="transform:translateX(${wave}px)">
       <span class="pebble${done?" done":""}${r?" milestone":""}${here?" here":""}" title="Pebble ${i}${r?": "+r.name:""}">
-        ${here ? "🐸" : r ? (done?"🎁":"🔒") : done ? "⭐" : i}
+        ${here ? "⭐" : r ? (done?"🎁":"🔒") : done ? "⭐" : i}
       </span>${r?`<span class="pebble-label">${r.at}⭐ ${r.name}</span>`:""}</div>`;
   }
   html += `<div class="pebble-start">🏆 Finish — Great Job Badge!</div>`;
@@ -279,28 +279,15 @@ function printReward(kind){
       <p class="cert-name">___________________________</p>
       <p>for hopping the Pebble Path and earning <strong>${stars} stars</strong> ⭐<br>
       in phonics, counting, colors, shapes, math, spelling, patterns, music and animals!</p>
-      <p class="cert-friends">🦩 🐼 🦡 🦦 🐢</p>
+      <p class="cert-friends"><img src="friends/pelican.jpg" alt="Pelican" width="72"><img src="friends/pip.jpg" alt="Pip" width="72"><img src="friends/mina.jpg" alt="Mina" width="72"><img src="friends/barnaby.jpg" alt="Barnaby" width="72"><img src="friends/tilly.jpg" alt="Tilly" width="72"><img src="friends/ollie.jpg" alt="Ollie" width="72"></p>
       <p>Created by Albert Q. Lightfoot · © 2026 Pelican Path Learning</p>
     </div>` : `
     <div class="printable coloring-page">
       <h2>🖍️ Pelican Path Coloring Page</h2>
       <p>Color Pelican and the friends on the Pebble Path!</p>
-      <svg viewBox="0 0 600 420" class="coloring-svg" role="img" aria-label="Coloring outline of a pelican, sun, rainbow and pebble path">
-        <circle cx="520" cy="70" r="42" fill="none" stroke="#000" stroke-width="4"/>
-        <path d="M60 150 A240 240 0 0 1 540 150" fill="none" stroke="#000" stroke-width="4"/>
-        <path d="M100 150 A200 200 0 0 1 500 150" fill="none" stroke="#000" stroke-width="4"/>
-        <ellipse cx="300" cy="250" rx="95" ry="62" fill="none" stroke="#000" stroke-width="5"/>
-        <circle cx="385" cy="195" r="34" fill="none" stroke="#000" stroke-width="5"/>
-        <polygon points="415,195 505,215 412,222" fill="none" stroke="#000" stroke-width="5"/>
-        <circle cx="395" cy="188" r="5" fill="#000"/>
-        <path d="M235 235 Q300 195 360 240 Q300 285 235 235" fill="none" stroke="#000" stroke-width="4"/>
-        <path d="M275 312 L265 355 M325 312 L335 355" stroke="#000" stroke-width="5"/>
-        <ellipse cx="120" cy="380" rx="55" ry="18" fill="none" stroke="#000" stroke-width="4"/>
-        <ellipse cx="250" cy="392" rx="55" ry="18" fill="none" stroke="#000" stroke-width="4"/>
-        <ellipse cx="380" cy="380" rx="55" ry="18" fill="none" stroke="#000" stroke-width="4"/>
-        <ellipse cx="500" cy="392" rx="55" ry="18" fill="none" stroke="#000" stroke-width="4"/>
-        <text x="300" y="40" text-anchor="middle" font-size="30" font-weight="bold">A B C   1 2 3</text>
-      </svg>
+<img src="hero.jpg" alt="Pelican, Pip, Mina, Barnaby, Tilly and Ollie" style="max-width:100%">
+      <p style="font-size:42px;font-weight:bold;letter-spacing:8px;color:#fff;-webkit-text-stroke:2px #000">PELICAN PATH</p>
+      <p style="font-size:64px">☆ ○ ♡ △ ☆ ○ ♡</p>
       <p>⭐ I earned this on the Pebble Path! ⭐ · Pelican Path Learning · Created by Albert Q. Lightfoot</p>
     </div>`;
   $("printArea").hidden = false;
@@ -504,10 +491,10 @@ function renderChoices(options, onPick){
 const level = () => agePath === "creek" ? 0 : agePath === "riverbend" ? 1 : 2;
 
 /* ---------------- The mini-games ---------------- */
-const LETTER_WORDS = {A:"🍎 Apple",B:"🐝 Bee",C:"🐱 Cat",D:"🐶 Dog",E:"🥚 Egg",F:"🐸 Frog",G:"🍇 Grapes",
-  H:"🎩 Hat",I:"🍦 Ice cream",J:"🧃 Juice",K:"🪁 Kite",L:"🦁 Lion",M:"🌙 Moon",N:"👃 Nose",O:"🍊 Orange",
+const LETTER_WORDS = {A:"🍎 Apple",B:"⚽ Ball",C:"☕ Cup",D:"🚪 Door",E:"🥚 Egg",F:"🪭 Fan",G:"🍇 Grapes",
+  H:"🎩 Hat",I:"🍦 Ice cream",J:"🧃 Juice",K:"🪁 Kite",L:"💡 Lamp",M:"🌙 Moon",N:"👃 Nose",O:"🍊 Orange",
   P:"Pelican",Q:"👑 Queen",R:"🌈 Rainbow",S:"☀️ Sun",T:"🌳 Tree",U:"☂️ Umbrella",V:"🎻 Violin",
-  W:"🐳 Whale",X:"🎄 Xmas tree",Y:"🪀 Yo-yo",Z:"🦓 Zebra"};
+  W:"💧 Water",X:"📦 Box",Y:"🪀 Yo-yo",Z:"🤐 Zip"};
 
 const GAMES = {
   /* 1. Letters / Phonics — tap the matching letter */
@@ -529,7 +516,7 @@ const GAMES = {
   counting(){
     const max = [10, 15, 20][level()];
     const n = 1 + rand(max);
-    const thing = pick(["🌰","🐚","🪷","🍓","🐸","⭐","🍎","🦋"]);
+    const thing = pick(["🌰","🐚","🪷","🍓","⭐","🍎","🌼","🫧"]);
     setPrompt(`Count the ${thing}! How many do you see?`);
     const box = document.createElement("div");
     box.className = "count-objects";
@@ -608,8 +595,8 @@ const GAMES = {
 
   /* 6. Spelling — build the 3-letter word from tiles */
   spelling(){
-    const WORDS = [["🐱","CAT"],["🐶","DOG"],["☀️","SUN"],["🐝","BEE"],["🥚","EGG"],["🐷","PIG"],
-      ["🦊","FOX"],["🚌","BUS"],["🎩","HAT"],["🐜","ANT"],["🦉","OWL"],["🍓","JAM"],["🐮","COW"],["🦇","BAT"]];
+    const WORDS = [["☀️","SUN"],["🥚","EGG"],["🚌","BUS"],["🎩","HAT"],["🍓","JAM"],["☕","CUP"],
+      ["🗺️","MAP"],["🔝","TOP"],["⭐","STAR"],["📖","BOOK"],["🎂","CAKE"],["🛤️","PATH"]];
     const [pic, word] = pick(WORDS);
     setPrompt(`Spell the word! ${pic}`);
     speak("Spell the word. Tap the letters in order.");
@@ -650,13 +637,13 @@ const GAMES = {
 
   /* 7. Patterns — what comes next? (Mazes & Puzzles) */
   patterns(){
-    const SETS = [["🍎","🍌"],["⭐","🌙"],["🐸","🪷"],["🔴","🔵"],["🍓","🍇"],["🐸","🪷"]];
+    const SETS = [["🍎","🍌"],["⭐","🌙"],["🪷","🌼"],["🔴","🔵"],["🍓","🍇"],["☀️","🌈"]];
     const [x, y] = pick(SETS);
     const kind = level() === 0 ? "AB" : pick(["AB","AAB","ABC"]);
     let seq, answer;
     if(kind === "AB"){ seq = [x,y,x,y,x]; answer = y; }
     else if(kind === "AAB"){ seq = [x,x,y,x,x]; answer = y; }
-    else { const z = pick(["🌼","🐝","🍊","💜"].filter(e=>e!==x&&e!==y)); seq = [x,y,z,x,y]; answer = z;
+    else { const z = pick(["🌼","🍊","💜","⭐"].filter(e=>e!==x&&e!==y)); seq = [x,y,z,x,y]; answer = z;
       var third = z; }
     setPrompt("What comes next in the pattern? 🧩");
     const line = document.createElement("div");
@@ -735,11 +722,11 @@ const GAMES = {
     timers.push(setTimeout(playSequence, 500));
   },
 
-  /* 9. Animals — tap the named animal */
+  /* 9. Friends — tap the named cover character (only the six friends) */
   animals(){
     const portrait = id => `<img class="choice-friend" src="friends/${id}.jpg" alt="">`;
-    const ANIMALS = [[portrait("pelican"),"pelican"],["🐊","alligator"],["🐸","frog"],["🦉","owl"],[portrait("tilly"),"tortoise"],
-      [portrait("ollie"),"otter"],[portrait("barnaby"),"badger"],[portrait("pip"),"red panda"],[portrait("mina"),"meerkat"],["🦊","fox"],["🐰","rabbit"],["🦝","raccoon"],["🐿️","squirrel"]];
+    const ANIMALS = [[portrait("pelican"),"Pelican Guide"],[portrait("pip"),"Pip the Red Panda"],[portrait("mina"),"Mina the Meerkat"],
+      [portrait("barnaby"),"Barnaby the Badger"],[portrait("tilly"),"Tilly the Tortoise"],[portrait("ollie"),"Ollie the Otter"]];
     const target = pick(ANIMALS);
     setPrompt(`Tap the ${target[1]}! 🌿`);
     renderChoices([
