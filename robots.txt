@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pelican-path-learning.onrender.com/sitemap.xml
